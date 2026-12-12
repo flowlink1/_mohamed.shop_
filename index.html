@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>_mouhamed.shop_ | شحن الألعاب</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f3f5fa;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --mute: #64748b;
+    --line: #e2e8f0;
+    --a: #ff5a1f;
+    --a2: #ff9e00;
+    --a-soft: rgba(255, 90, 31, 0.12);
+    --gem: #0284c7;
+    --gem2: #38bdf8;
+    --gem-soft: rgba(2, 132, 199, 0.14);
+    --ok: #10b981;
+    --bad: #ef4444;
+    --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.06), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+    --radius: 18px;
+  }
+
+  [data-theme="dark"] {
+    --bg: #090d16;
+    --card: #121826;
+    --ink: #f8fafc;
+    --mute: #94a3b8;
+    --line: #1e293b;
+    --gem: #38bdf8;
+    --gem2: #0284c7;
+    --gem-soft: rgba(56, 189, 248, 0.16);
+    --shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.45);
+  }
+
+  /* ألوان ديناميكية حسب اللعبة المختارة */
+  :root[data-g="ff"] { --a: #ff5a1f; --a2: #ff9e00; --a-soft: rgba(255, 90, 31, 0.14); }
+  :root[data-g="df"] { --a: #10b981; --a2: #059669; --a-soft: rgba(16, 185, 129, 0.14); }
+  :root[data-g="rb"] { --a: #2563eb; --a2: #06b6d4; --a-soft: rgba(37, 99, 235, 0.14); }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Tajawal', system-ui, sans-serif;
+    line-height: 1.6;
+    transition: background 0.3s, color 0.3s;
+    padding-bottom: env(safe-area-inset-bottom, 24px);
+  }
+
+  /* Header & Progress */
+  .top {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    padding: 14px 18px 12px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .brand {
+    max-width: 540px;
+    margin: 0 auto 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+  }
+
+  .logo-img {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--gem);
+    box-shadow: 0 0 12px var(--gem-soft);
+    background: #111;
+  }
+
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .logo-title {
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: var(--ink);
+    letter-spacing: -0.2px;
+  }
+
+  .logo-subtitle {
+    font-size: 0.72rem;
+    color: var(--mute);
+    font-weight: 700;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .step-pill {
+    background: var(--gem-soft);
+    color: var(--gem);
+    font-weight: 800;
+    font-size: 0.8rem;
+    padding: 4px 11px;
+    border-radius: 99px;
+    transition: all 0.3s;
+  }
+
+  .theme-btn {
+    background: var(--card);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: transform 0.2s;
+  }
+  .theme-btn:active { transform: scale(0.9); }
+
+  .steps {
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+  }
+
+  .steps li {
+    height: 5px;
+    border-radius: 99px;
+    background: var(--line);
+    transition: all 0.35s ease;
+  }
+
+  .steps li.on {
+    background: linear-gradient(90deg, var(--gem), var(--gem2));
+  }
+
+  /* Main Container */
+  main {
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 20px 18px 60px;
+  }
+
+  section[hidden] { display: none; }
+  section { animation: fadeSlide 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  h1 {
+    font-size: 1.65rem;
+    font-weight: 800;
+    margin: 0 0 4px;
+    letter-spacing: -0.3px;
+  }
+
+  .sub {
+    color: var(--mute);
+    margin: 0 0 18px;
+    font-size: 0.94rem;
+  }
+
+  .back {
+    font: inherit;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--mute);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    cursor: pointer;
+    padding: 6px 13px;
+    margin-bottom: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.2s;
+  }
+  .back:hover { color: var(--ink); border-color: var(--mute); }
+
+  .cat-label {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--mute);
+    text-transform: uppercase;
+    margin: 18px 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .cat-label::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  /* Step 1: Games */
+  .games { display: grid; gap: 12px; }
+
+  .game {
+    position: relative;
+    overflow: hidden;
+    font: inherit;
+    text-align: start;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 18px;
+    border: 0;
+    border-radius: var(--radius);
+    color: #fff;
+    cursor: pointer;
+    font-weight: 800;
+    font-size: 1.25rem;
+    box-shadow: 0 10px 22px -8px rgba(0, 0, 0, 0.28);
+    transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+  }
+
+  .game:hover:not(.locked) { transform: translateY(-2px); }
+  .game:active:not(.locked) { transform: scale(0.98); }
+
+  .game.locked {
+    cursor: not-allowed;
+    filter: grayscale(0.75) brightness(0.75);
+    box-shadow: none;
+    border: 2px dashed rgba(255, 255, 255, 0.25);
+  }
+
+  .lock-overlay {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(15, 23, 42, 0.78);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 6px 12px;
+    border-radius: 99px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: #38bdf8;
+    z-index: 2;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  }
+
+  .game-info { display: flex; align-items: center; gap: 14px; z-index: 1; }
+  .game-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .g-tag {
+    font-size: 0.68rem;
+    background: rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(4px);
+    padding: 2px 8px;
+    border-radius: 99px;
+    font-weight: 700;
+  }
+  .game small { display: block; font-weight: 500; font-size: 0.86rem; opacity: 0.92; margin-top: 2px; }
+  .game svg { width: 46px; height: 46px; flex: none; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.22)); }
+  .game[data-g="ff"] svg { color: #38bdf8; }
+  .game-arrow { font-size: 1.4rem; opacity: 0.85; z-index: 1; }
+
+  .g-ff { background: linear-gradient(135deg, #0369a1, #0284c7); }
+  .g-df { background: linear-gradient(135deg, #065f46, #10b981); }
+  .g-rb { background: linear-gradient(135deg, #1d4ed8, #06b6d4); }
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: #1e293b;
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 99px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.12);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 50;
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Step 2: Packs */
+  .selected-banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 10px 14px;
+    border-radius: 14px;
+    margin-bottom: 16px;
+    font-weight: 700;
+    font-size: 0.92rem;
+  }
+  .selected-banner svg { width: 24px; height: 24px; color: var(--gem); }
+
+  .packs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .pack {
+    position: relative;
+    font: inherit;
+    color: var(--ink);
+    background: var(--card);
+    border: 2px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px 10px 14px;
+    cursor: pointer;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: all 0.2s ease;
+  }
+
+  .pack:hover { border-color: var(--gem); transform: translateY(-3px); }
+  .pack:active { transform: scale(0.97); }
+
+  .gems {
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 3px;
+    color: var(--gem);
+  }
+  .gems svg { width: 26px; height: 26px; filter: drop-shadow(0 0 6px var(--gem-soft)); }
+
+  .pack b {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-top: 6px;
+    color: var(--gem);
+  }
+
+  .pack small {
+    display: block;
+    color: var(--mute);
+    font-size: 0.84rem;
+    margin-bottom: 8px;
+  }
+
+  .pack em {
+    display: inline-block;
+    font-style: normal;
+    font-weight: 800;
+    font-size: 0.94rem;
+    color: var(--gem);
+    background: var(--gem-soft);
+    padding: 3px 13px;
+    border-radius: 99px;
+  }
+
+  .pack.hot { border-color: var(--gem); }
+
+  .ribbon {
+    position: absolute;
+    top: -11px;
+    inset-inline: 12px;
+    background: linear-gradient(90deg, var(--gem), var(--gem2));
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 800;
+    border-radius: 20px;
+    padding: 2px 8px;
+    box-shadow: 0 4px 10px rgba(2, 132, 199, 0.28);
+  }
+
+  /* Step 3: Operators */
+  .ops { display: grid; gap: 12px; }
+
+  .op {
+    font: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--card);
+    color: var(--ink);
+    border: 2px solid var(--line);
+    border-radius: var(--radius);
+    padding: 15px 16px;
+    font-weight: 800;
+    font-size: 1.08rem;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: all 0.2s;
+  }
+
+  .op:hover { border-color: var(--bc); transform: translateX(-3px); }
+  .op-left { display: flex; align-items: center; gap: 14px; }
+
+  .op i {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: var(--bc);
+    color: #fff;
+    font: 800 0.88rem/46px 'Tajawal', sans-serif;
+    text-align: center;
+    font-style: normal;
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--bc) 38%, transparent);
+  }
+
+  .op[data-op="inwi"] { --bc: #8b2fc9; }
+  .op[data-op="orange"] { --bc: #ff7900; }
+  .op[data-op="iam"] { --bc: #0066cc; }
+
+  /* Step 4: Codes */
+  .need {
+    background: var(--gem-soft);
+    border: 1.5px solid var(--gem);
+    color: var(--ink);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 0.94rem;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 96px 42px;
+    gap: 8px;
+    margin-bottom: 10px;
+    animation: fadeSlide 0.2s ease;
+  }
+  .row.one { grid-template-columns: 1fr 96px; }
+  .row.one .x { display: none; }
+
+  input {
+    width: 100%;
+    font: inherit;
+    font-weight: 700;
+    padding: 13px 14px;
+    border-radius: 13px;
+    border: 2px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  input:focus {
+    outline: none;
+    border-color: var(--gem);
+    box-shadow: 0 0 0 4px var(--gem-soft);
+  }
+
+  label {
+    display: block;
+    font-weight: 700;
+    margin: 14px 0 6px;
+    font-size: 0.94rem;
+  }
+
+  .x {
+    font: inherit;
+    font-weight: 800;
+    border: 2px solid var(--line);
+    border-radius: 13px;
+    background: var(--card);
+    color: var(--bad);
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .x:hover { background: rgba(239, 68, 68, 0.1); border-color: var(--bad); }
+
+  .add {
+    font: inherit;
+    font-weight: 700;
+    width: 100%;
+    padding: 12px;
+    border-radius: 13px;
+    border: 2px dashed var(--line);
+    background: transparent;
+    color: var(--mute);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .add:hover { border-color: var(--gem); color: var(--gem); }
+
+  .total-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 13px 16px;
+    border-radius: 14px;
+    margin: 14px 0 4px;
+    font-weight: 800;
+  }
+
+  .total-val { font-size: 1.1rem; color: var(--mute); }
+  .total-val.ok { color: var(--ok); }
+  .rem-hint { font-size: 0.82rem; color: var(--gem); font-weight: 700; margin-top: 4px; text-align: end; }
+
+  /* Buttons & Receipt */
+  .btn {
+    width: 100%;
+    font: inherit;
+    font-weight: 800;
+    font-size: 1.08rem;
+    padding: 15px;
+    border: 0;
+    border-radius: 15px;
+    color: #fff;
+    background: linear-gradient(90deg, var(--gem), var(--gem2));
+    cursor: pointer;
+    margin-top: 12px;
+    box-shadow: 0 8px 20px -6px var(--gem);
+    transition: transform 0.15s, opacity 0.2s;
+  }
+  .btn:active { transform: scale(0.98); }
+
+  .btn.wa {
+    background: linear-gradient(135deg, #25d366, #128c7e);
+    box-shadow: 0 8px 20px -6px rgba(37, 211, 102, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .btn.copy {
+    background: var(--card);
+    color: var(--ink);
+    border: 2px solid var(--line);
+    box-shadow: none;
+    font-size: 0.94rem;
+    padding: 12px;
+  }
+
+  .receipt {
+    background: var(--card);
+    border: 2px solid var(--line);
+    border-radius: var(--radius);
+    padding: 8px 16px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .receipt div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 0;
+    border-bottom: 1px dashed var(--line);
+    font-weight: 700;
+  }
+
+  .receipt div:last-child {
+    border: 0;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--gem);
+  }
+
+  .receipt span { color: var(--mute); font-weight: 500; }
+
+  .err {
+    color: var(--bad);
+    font-weight: 700;
+    font-size: 0.9rem;
+    min-height: 1.4em;
+    margin: 6px 0 0;
+  }
+
+  .note {
+    margin-top: 18px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    color: var(--mute);
+    font-size: 0.85rem;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+</style>
+</head>
+<body>
+
+<!-- أيقونات الألعاب SVG -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="gem" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M6 3h12l4 6-10 12L2 9z"/>
+    <path fill="#fff" fill-opacity=".45" d="M6 3l-4 6h20l-4-6zM12 21 8 9h8z"/>
+  </symbol>
+  <symbol id="shield" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+    <path fill="#fff" fill-opacity=".55" d="M12 6l4 7H8l4-7z"/>
+  </symbol>
+  <symbol id="hex" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M12 2l9 5v10l-9 5-9-5V7z"/>
+    <rect x="8.5" y="8.5" width="7" height="7" rx="1" fill="#fff" fill-opacity=".65"/>
+  </symbol>
+</svg>
+
+<header class="top">
+  <div class="brand">
+    <div class="logo" id="homeLogo">
+      <img src="WhatsApp Image 2026-12-12 at 20.46.34 (1).jpg" alt="_mouhamed.shop_" class="logo-img" id="logoImg">
+      <div class="logo-text">
+        <span class="logo-title">_mouhamed.shop_</span>
+        <span class="logo-subtitle">متجر شحن الألعاب الرسمي</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span class="step-pill" id="stepName">1 / 5</span>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="تبديل المظهر">🌙</button>
+    </div>
+  </div>
+  <ol class="steps" id="steps"><li></li><li></li><li></li><li></li><li></li></ol>
+</header>
+
+<main>
+  <!-- الخطوة 1: اختيار اللعبة -->
+  <section data-s="1">
+    <h1>شنو بغيتي تشحن اليوم؟</h1>
+    <p class="sub">شحن فوري بالتعبئة لألعاب Garena بالـ ID فقط مع _mouhamed.shop_.</p>
+    
+    <div class="cat-label">ألعاب غارينا المتاحة (Garena Top-Up)</div>
+    <div class="games">
+      <button class="game g-ff" data-g="ff" type="button">
+        <div class="game-info">
+          <svg><use href="#gem"/></svg>
+          <span>
+            <div class="game-title">Free Fire <span class="g-tag">Garena</span></div>
+            <small>شحن دايموند مباشر بالـ Player ID</small>
+          </span>
+        </div>
+        <span class="game-arrow">‹</span>
+      </button>
+
+      <button class="game g-df" data-g="df" type="button">
+        <div class="game-info">
+          <svg><use href="#shield"/></svg>
+          <span>
+            <div class="game-title">Delta Force <span class="g-tag">Garena</span></div>
+            <small>شحن عملات Delta Coins بالـ ID</small>
+          </span>
+        </div>
+        <span class="game-arrow">‹</span>
+      </button>
+    </div>
+
+    <div class="cat-label">ألعاب أخرى</div>
+    <div class="games">
+      <button class="game g-rb" id="rbCard" data-g="rb" type="button">
+        <div class="game-info">
+          <svg><use href="#hex"/></svg>
+          <span>
+            <div class="game-title">Roblox</div>
+            <small>شحن روبكس (Robux) لحسابك</small>
+          </span>
+        </div>
+        <span class="lock-overlay" id="rbLockBadge">🔒 مقفول مؤقتاً</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- الخطوة 2: اختيار الباك -->
+  <section data-s="2" hidden>
+    <button class="back" data-b="1" type="button">› رجع للألعاب</button>
+    <div class="selected-banner" id="gameBanner"></div>
+    <h1>اختار الباك المناسب</h1>
+    <p class="sub">كليكي على الكمية اللي بغيتي تشحن.</p>
+    <div class="packs" id="packs"></div>
+  </section>
+
+  <!-- الخطوة 3: شركة الاتصالات -->
+  <section data-s="3" hidden>
+    <button class="back" data-b="2" type="button">› رجع للباقات</button>
+    <h1>كيفاش غتخلص؟</h1>
+    <p class="sub">اختار شركة الاتصالات ديال كود التعبئة (الشارج).</p>
+    <div class="ops">
+      <button class="op" data-op="inwi" type="button">
+        <div class="op-left"><i>inwi</i><span>تعبئة Inwi</span></div>
+        <span>‹</span>
+      </button>
+      <button class="op" data-op="orange" type="button">
+        <div class="op-left"><i>O</i><span>تعبئة Orange</span></div>
+        <span>‹</span>
+      </button>
+      <button class="op" data-op="iam" type="button">
+        <div class="op-left"><i>IAM</i><span>اتصالات المغرب</span></div>
+        <span>‹</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- الخطوة 4: إدخال الكودات -->
+  <section data-s="4" hidden>
+    <button class="back" data-b="3" type="button">› رجع لشركة الاتصالات</button>
+    <h1>دخل كودات التعبئة</h1>
+    <div class="need" id="need"></div>
+    <div id="codes"></div>
+    <button class="add" id="add" type="button">+ زيد كود تعبئة آخر</button>
+    <div class="total-box">
+      <span>المجموع المدخل:</span>
+      <span class="total-val" id="total">0 درهم</span>
+    </div>
+    <div class="rem-hint" id="remHint"></div>
+    <p class="err" id="err4" role="alert"></p>
+    <button class="btn" id="to5" type="button">التالي · تأكيد المعلومات</button>
+  </section>
+
+  <!-- الخطوة 5: التأكيد والإرسال -->
+  <section data-s="5" hidden>
+    <button class="back" data-b="4" type="button">› رجع للكودات</button>
+    <h1>آخر خطوة للتأكيد</h1>
+    <label for="uid" id="uidLabel"></label>
+    <input id="uid" autocomplete="off">
+    
+    <label for="nm">سميتك (اختياري)</label>
+    <input id="nm" placeholder="مثلاً: زياد" autocomplete="name">
+    
+    <h2 style="font-size:1.05rem; margin:22px 0 10px">ملخص الطلب ديالك</h2>
+    <div class="receipt" id="receipt"></div>
+    <p class="err" id="err5" role="alert"></p>
+    
+    <button class="btn wa" id="send" type="button">صيفط الطلب فواتساب</button>
+    <button class="btn copy" id="copyBtn" type="button">نسخ تفاصيل الطلب</button>
+    
+    <div class="note">
+      <span>🔒</span>
+      <span>حماية الحساب: ما عمرنا غنطلبو منك الباسورد أو الإيميل. الشحن كيتم بالـ ID فقط وبشكل رسمي عبر _mouhamed.shop_.</span>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast">🔒 شحن Roblox مسدود حالياً، غيتفتح قريباً!</div>
+
+<script>
+const ROBLOX_LOCKED = true;
+const PHONE = "212635013237";
+
+const DATA = {
+  ff: {
+    name: "Free Fire",
+    platform: "Garena",
+    unit: "دايموند",
+    icon: "gem",
+    idType: "numeric",
+    idLabel: "Free Fire Player ID",
+    idHint: "دخل رقم الـ ID (مثلاً: 123456789)",
+    packs: [
+      { q: 50, p: 10, hot: true },
+      { q: 100, p: 15 },
+      { q: 210, p: 30 },
+      { q: 530, p: 70 },
+      { q: 1080, p: 140 },
+      { q: 2200, p: 280 }
+    ]
+  },
+  df: {
+    name: "Delta Force",
+    platform: "Garena",
+    unit: "Delta Coins",
+    icon: "shield",
+    idType: "numeric",
+    idLabel: "Delta Force Player ID",
+    idHint: "رقم الـ ID ديالك فـ Delta Force",
+    packs: [
+      { q: 60, p: 15, hot: true },
+      { q: 300, p: 65 },
+      { q: 680, p: 135 },
+      { q: 1280, p: 250 },
+      { q: 3280, p: 600 }
+    ]
+  },
+  rb: {
+    name: "Roblox",
+    platform: "Roblox",
+    unit: "روبكس",
+    icon: "hex",
+    idType: "text",
+    idLabel: "اسم المستخدم فـ Roblox (Username)",
+    idHint: "كتب السمية بالضبط كيفما مكتوبة فالحساب",
+    packs: [
+      { q: 400, p: 60, hot: true },
+      { q: 800, p: 115 },
+      { q: 1700, p: 230 },
+      { q: 4500, p: 580 },
+      { q: 10000, p: 1200 }
+    ]
+  }
+};
+
+const OPS = { inwi: "Inwi", orange: "Orange", iam: "اتصالات المغرب" };
+const NAMES = ["اللعبة", "الباك", "الخلاص", "الكودات", "التأكيد"];
+
+let game = "ff", pick = null, op = null, cur = 1;
+const $ = s => document.querySelector(s);
+
+const rbCard = $("#rbCard");
+const rbLockBadge = $("#rbLockBadge");
+if (ROBLOX_LOCKED) {
+  rbCard.classList.add("locked");
+  rbCard.setAttribute("aria-disabled", "true");
+} else {
+  rbLockBadge.outerHTML = '<span class="game-arrow">‹</span>';
+}
+
+const themeBtn = $("#themeToggle");
+const savedTheme = localStorage.getItem("theme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+document.documentElement.dataset.theme = savedTheme;
+themeBtn.textContent = savedTheme === "dark" ? "☀️" : "🌙";
+
+themeBtn.onclick = () => {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  localStorage.setItem("theme", next);
+  themeBtn.textContent = next === "dark" ? "☀️" : "🌙";
+};
+
+let toastTimer;
+function showToast() {
+  const t = $("#toast");
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+function go(n) {
+  cur = n;
+  document.querySelectorAll("section").forEach(s => { s.hidden = +s.dataset.s !== n; });
+  document.querySelectorAll("#steps li").forEach((li, i) => { li.classList.toggle("on", i < n); });
+  $("#stepName").textContent = `${n} / 5 · ${NAMES[n - 1]}`;
+  if (n === 4) updateNeed();
+  if (n === 5) renderReceipt();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+$("#homeLogo").onclick = () => go(1);
+
+function renderPacks() {
+  const d = DATA[game], box = $("#packs");
+  $("#gameBanner").innerHTML = `<svg><use href="#${d.icon}"/></svg><span>اللعبة المختارة: <b>${d.name}</b></span>`;
+  box.innerHTML = "";
+  
+  d.packs.forEach((k, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "pack" + (k.hot ? " hot" : "");
+    const iconCount = Math.min(3, 1 + Math.floor(i / 2));
+    const icons = `<svg><use href="#${d.icon}"/></svg>`.repeat(iconCount);
+    
+    b.innerHTML = `
+      ${k.hot ? '<span class="ribbon">الأكثر طلباً 🔥</span>' : ''}
+      <div class="gems">${icons}</div>
+      <b>${k.q.toLocaleString("en")}</b>
+      <small>${d.unit}</small>
+      ${k.p ? `<em>${k.p} درهم</em>` : '<em>حسب الطلب</em>'}
+    `;
+    b.onclick = () => { pick = i; go(3); };
+    box.appendChild(b);
+  });
+}
+
+const getRows = () => document.querySelectorAll("#codes .row");
+const getPrice = () => pick !== null ? DATA[game].packs[pick].p : 0;
+
+function getSum() {
+  let s = 0;
+  getRows().forEach(r => {
+    const val = parseFloat(r.querySelector(".rv").value);
+    if (val > 0) s += val;
+  });
+  return s;
+}
+
+function updateTotal() {
+  const t = getSum(), p = getPrice(), el = $("#total"), hint = $("#remHint");
+  const isEnough = p > 0 ? t >= p : t > 0;
+  
+  el.textContent = isEnough ? `${t} درهم ✓` : `${t} درهم`;
+  el.classList.toggle("ok", isEnough);
+  
+  if (p > 0 && t < p) {
+    hint.textContent = `باقي خاصك ${p - t} درهم باش تكمل ثمن الباك`;
+  } else if (p > 0 && t > p) {
+    hint.textContent = `دخلتي ${t - p} درهم زايدة على ثمن الباك`;
+  } else {
+    hint.textContent = "";
+  }
+
+  const isOne = getRows().length === 1;
+  getRows().forEach(r => r.classList.toggle("one", isOne));
+}
+
+function updateNeed() {
+  const d = DATA[game], k = d.packs[pick];
+  $("#need").innerHTML = `
+    <span>${d.name}: ${k.q.toLocaleString("en")} ${d.unit} (${OPS[op]})</span>
+    <span>${k.p ? `المطلوب: ${k.p} درهم` : ''}</span>
+  `;
+  updateTotal();
+}
+
+function addRow() {
+  const r = document.createElement("div");
+  r.className = "row";
+  r.innerHTML = `
+    <input class="rc" inputmode="numeric" autocomplete="off" placeholder="رقم كود التعبئة" aria-label="كود التعبئة">
+    <input class="rv" type="number" min="5" step="5" inputmode="numeric" placeholder="درهم" aria-label="قيمة التعبئة بالدرهم">
+    <button class="x" type="button" aria-label="حذف الكود">✕</button>
+  `;
+  const rcInput = r.querySelector(".rc");
+  const rvInput = r.querySelector(".rv");
+  
+  rcInput.oninput = () => { rcInput.value = rcInput.value.replace(/\D/g, ""); };
+  rvInput.oninput = updateTotal;
+  r.querySelector(".x").onclick = () => { r.remove(); updateTotal(); };
+  
+  $("#codes").appendChild(r);
+  updateTotal();
+}
+
+function getCodesList() {
+  const out = [];
+  getRows().forEach(r => {
+    const c = r.querySelector(".rc").value.trim();
+    const v = parseFloat(r.querySelector(".rv").value) || 0;
+    if (c || v) out.push({ c, v });
+  });
+  return out;
+}
+
+function renderReceipt() {
+  const d = DATA[game], k = d.packs[pick], l = getCodesList();
+  const uidInput = $("#uid");
+  const nmInput = $("#nm");
+  
+  $("#uidLabel").textContent = d.idLabel;
+  uidInput.placeholder = d.idHint;
+  uidInput.inputMode = d.idType === "numeric" ? "numeric" : "text";
+  
+  uidInput.value = localStorage.getItem(`saved_uid_${game}`) || "";
+  if (!nmInput.value) nmInput.value = localStorage.getItem("saved_name") || "";
+  
+  $("#receipt").innerHTML = `
+    <div><span>المتجر</span><b>_mouhamed.shop_</b></div>
+    <div><span>اللعبة</span><b>${d.name}</b></div>
+    <div><span>الباك المختار</span><b>${k.q.toLocaleString("en")} ${d.unit}</b></div>
+    <div><span>طريقة الدفع</span><b>تعبئة ${OPS[op]}</b></div>
+    <div><span>عدد الكودات</span><b>${l.length}</b></div>
+    <div><span>المجموع الإجمالي</span><b>${getSum()} درهم</b></div>
+  `;
+}
+
+function buildMessage() {
+  const d = DATA[game], k = d.packs[pick], uid = $("#uid").value.trim(), nm = $("#nm").value.trim(), l = getCodesList();
+  return [
+    "🛒 *طلب شحن من _mouhamed.shop_*",
+    `• *اللعبة:* ${d.name} (${d.platform})`,
+    `• *الباك:* ${k.q.toLocaleString("en")} ${d.unit}${k.p ? ` (${k.p} درهم)` : ""}`,
+    `• *${d.idLabel}:* ${uid}`,
+    nm ? `• *الاسم:* ${nm}` : null,
+    `• *شركة الاتصالات:* ${OPS[op]}`,
+    "• *كودات التعبئة:*",
+    ...l.map((x, i) => `   ${i + 1}) ${x.c} ⬅️ (${x.v} درهم)`),
+    `💰 *المجموع:* ${getSum()} درهم`,
+    "\nشكراً لتعاملك مع _mouhamed.shop_! ✨"
+  ].filter(Boolean).join("\n");
+}
+
+// الأحداث
+document.querySelectorAll(".game").forEach(b => {
+  b.onclick = () => {
+    if (b.dataset.g === "rb" && ROBLOX_LOCKED) {
+      showToast();
+      return;
+    }
+    game = b.dataset.g;
+    pick = null;
+    document.documentElement.dataset.g = game;
+    renderPacks();
+    go(2);
+  };
+});
+
+document.querySelectorAll(".op").forEach(o => {
+  o.onclick = () => { op = o.dataset.op; go(4); };
+});
+
+document.querySelectorAll(".back").forEach(b => {
+  b.onclick = () => go(+b.dataset.b);
+});
+
+$("#add").onclick = () => {
+  addRow();
+  const l = getRows();
+  l[l.length - 1].querySelector(".rc").focus();
+};
+
+$("#to5").onclick = () => {
+  const l = getCodesList(), e = $("#err4"), p = getPrice(), t = getSum();
+  if (!l.length || l.some(x => x.c.length < 6 || x.v <= 0)) {
+    e.textContent = "تأكد أنك دخلتي كود تعبئة صحيح (على الأقل 6 أرقام) وقيمتو بالدرهم.";
+    return;
+  }
+  if (p && t < p) {
+    e.textContent = `المجموع (${t} درهم) أقل من ثمن الباك (${p} درهم). زيد كود آخر.`;
+    return;
+  }
+  e.textContent = "";
+  go(5);
+};
+
+function validateFinal() {
+  const d = DATA[game], uid = $("#uid").value.trim(), nm = $("#nm").value.trim();
+  if (!uid) {
+    $("#err5").textContent = `عافاك كتب ${d.idLabel}.`;
+    $("#uid").focus();
+    return false;
+  }
+  if (d.idType === "numeric" && !/^\d{5,15}$/.test(uid)) {
+    $("#err5").textContent = `رقم الـ ID ديال ${d.name} خاصو يكون أرقام فقط (بين 5 و 15 رقم).`;
+    $("#uid").focus();
+    return false;
+  }
+  
+  localStorage.setItem(`saved_uid_${game}`, uid);
+  if (nm) localStorage.setItem("saved_name", nm);
+  
+  $("#err5").textContent = "";
+  return true;
+}
+
+$("#send").onclick = () => {
+  if (!validateFinal()) return;
+  const msg = buildMessage();
+  window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`, "_blank");
+};
+
+$("#copyBtn").onclick = async () => {
+  if (!validateFinal()) return;
+  try {
+    await navigator.clipboard.writeText(buildMessage());
+    const btn = $("#copyBtn");
+    btn.textContent = "تم نسخ الطلب بنجاح ✓";
+    setTimeout(() => { btn.textContent = "نسخ تفاصيل الطلب"; }, 2500);
+  } catch {
+    $("#err5").textContent = "ما قدرناش ننسخو، صيفط نيشان فواتساب.";
+  }
+};
+
+addRow();
+go(1);
+</script>
+</body>
+</html>
