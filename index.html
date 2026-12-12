@@ -15,9 +15,6 @@
     --a: #ff5a1f;
     --a2: #ff9e00;
     --a-soft: rgba(255, 90, 31, 0.12);
-    --gem: #0284c7;
-    --gem2: #38bdf8;
-    --gem-soft: rgba(2, 132, 199, 0.14);
     --ok: #10b981;
     --bad: #ef4444;
     --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.06), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
@@ -30,9 +27,6 @@
     --ink: #f8fafc;
     --mute: #94a3b8;
     --line: #1e293b;
-    --gem: #38bdf8;
-    --gem2: #0284c7;
-    --gem-soft: rgba(56, 189, 248, 0.16);
     --shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.45);
   }
 
@@ -85,8 +79,8 @@
     height: 42px;
     border-radius: 50%;
     object-fit: cover;
-    border: 2px solid var(--gem);
-    box-shadow: 0 0 12px var(--gem-soft);
+    border: 2px solid var(--a);
+    box-shadow: 0 0 10px var(--a-soft);
     background: #111;
   }
 
@@ -115,8 +109,8 @@
   }
 
   .step-pill {
-    background: var(--gem-soft);
-    color: var(--gem);
+    background: var(--a-soft);
+    color: var(--a);
     font-weight: 800;
     font-size: 0.8rem;
     padding: 4px 11px;
@@ -157,7 +151,7 @@
   }
 
   .steps li.on {
-    background: linear-gradient(90deg, var(--gem), var(--gem2));
+    background: linear-gradient(90deg, var(--a), var(--a2));
   }
 
   /* Main Container */
@@ -267,7 +261,7 @@
     border-radius: 99px;
     font-size: 0.82rem;
     font-weight: 800;
-    color: #38bdf8;
+    color: #fbbf24;
     z-index: 2;
     box-shadow: 0 4px 12px rgba(0,0,0,0.3);
   }
@@ -284,10 +278,9 @@
   }
   .game small { display: block; font-weight: 500; font-size: 0.86rem; opacity: 0.92; margin-top: 2px; }
   .game svg { width: 46px; height: 46px; flex: none; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.22)); }
-  .game[data-g="ff"] svg { color: #38bdf8; }
   .game-arrow { font-size: 1.4rem; opacity: 0.85; z-index: 1; }
 
-  .g-ff { background: linear-gradient(135deg, #0369a1, #0284c7); }
+  .g-ff { background: linear-gradient(135deg, #ff4d1c, #ff9e00); }
   .g-df { background: linear-gradient(135deg, #065f46, #10b981); }
   .g-rb { background: linear-gradient(135deg, #1d4ed8, #06b6d4); }
 
@@ -331,7 +324,7 @@
     font-weight: 700;
     font-size: 0.92rem;
   }
-  .selected-banner svg { width: 24px; height: 24px; color: var(--gem); }
+  .selected-banner svg { width: 24px; height: 24px; color: var(--a); }
 
   .packs {
     display: grid;
@@ -353,7 +346,7 @@
     transition: all 0.2s ease;
   }
 
-  .pack:hover { border-color: var(--gem); transform: translateY(-3px); }
+  .pack:hover { border-color: var(--a); transform: translateY(-3px); }
   .pack:active { transform: scale(0.97); }
 
   .gems {
@@ -361,9 +354,9 @@
     display: flex;
     justify-content: center;
     gap: 3px;
-    color: var(--gem);
+    color: var(--a);
   }
-  .gems svg { width: 26px; height: 26px; filter: drop-shadow(0 0 6px var(--gem-soft)); }
+  .gems svg { width: 26px; height: 26px; }
 
   .pack b {
     display: block;
@@ -371,7 +364,6 @@
     font-weight: 800;
     line-height: 1.2;
     margin-top: 6px;
-    color: var(--gem);
   }
 
   .pack small {
@@ -386,25 +378,25 @@
     font-style: normal;
     font-weight: 800;
     font-size: 0.94rem;
-    color: var(--gem);
-    background: var(--gem-soft);
+    color: var(--a);
+    background: var(--a-soft);
     padding: 3px 13px;
     border-radius: 99px;
   }
 
-  .pack.hot { border-color: var(--gem); }
+  .pack.hot { border-color: var(--a); }
 
   .ribbon {
     position: absolute;
     top: -11px;
     inset-inline: 12px;
-    background: linear-gradient(90deg, var(--gem), var(--gem2));
+    background: linear-gradient(90deg, var(--a), var(--a2));
     color: #fff;
     font-size: 0.72rem;
     font-weight: 800;
     border-radius: 20px;
     padding: 2px 8px;
-    box-shadow: 0 4px 10px rgba(2, 132, 199, 0.28);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
   }
 
   /* Step 3: Operators */
@@ -448,8 +440,8 @@
 
   /* Step 4: Codes */
   .need {
-    background: var(--gem-soft);
-    border: 1.5px solid var(--gem);
+    background: var(--a-soft);
+    border: 1.5px solid var(--a);
     color: var(--ink);
     border-radius: 14px;
     padding: 12px 14px;
@@ -487,8 +479,8 @@
 
   input:focus {
     outline: none;
-    border-color: var(--gem);
-    box-shadow: 0 0 0 4px var(--gem-soft);
+    border-color: var(--a);
+    box-shadow: 0 0 0 4px var(--a-soft);
   }
 
   label {
@@ -522,7 +514,7 @@
     cursor: pointer;
     transition: all 0.2s;
   }
-  .add:hover { border-color: var(--gem); color: var(--gem); }
+  .add:hover { border-color: var(--a); color: var(--a); }
 
   .total-box {
     display: flex;
@@ -538,7 +530,7 @@
 
   .total-val { font-size: 1.1rem; color: var(--mute); }
   .total-val.ok { color: var(--ok); }
-  .rem-hint { font-size: 0.82rem; color: var(--gem); font-weight: 700; margin-top: 4px; text-align: end; }
+  .rem-hint { font-size: 0.82rem; color: var(--a); font-weight: 700; margin-top: 4px; text-align: end; }
 
   /* Buttons & Receipt */
   .btn {
@@ -550,10 +542,10 @@
     border: 0;
     border-radius: 15px;
     color: #fff;
-    background: linear-gradient(90deg, var(--gem), var(--gem2));
+    background: linear-gradient(90deg, var(--a), var(--a2));
     cursor: pointer;
     margin-top: 12px;
-    box-shadow: 0 8px 20px -6px var(--gem);
+    box-shadow: 0 8px 20px -6px var(--a);
     transition: transform 0.15s, opacity 0.2s;
   }
   .btn:active { transform: scale(0.98); }
@@ -599,7 +591,7 @@
     border: 0;
     font-weight: 800;
     font-size: 1.1rem;
-    color: var(--gem);
+    color: var(--a);
   }
 
   .receipt span { color: var(--mute); font-weight: 500; }
